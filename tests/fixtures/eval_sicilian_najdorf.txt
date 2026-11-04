@@ -1,0 +1,29 @@
+FEN: rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6
+Stockfish 15.1 by the Stockfish developers (see AUTHORS file)
+info string classical evaluation enabled
+
+ Contributing terms for the classical eval:
++------------+-------------+-------------+-------------+
+|    Term    |    White    |    Black    |    Total    |
+|            |   MG    EG  |   MG    EG  |   MG    EG  |
++------------+-------------+-------------+-------------+
+|   Material |  ----  ---- |  ----  ---- |  0.47  0.19 |
+|  Imbalance |  ----  ---- |  ----  ---- |  0.00  0.00 |
+|      Pawns |  0.11 -0.02 |  0.25 -0.01 | -0.14 -0.01 |
+|    Knights | -0.12 -0.12 | -0.07 -0.12 | -0.05 -0.01 |
+|    Bishops | -0.05 -0.34 | -0.09 -0.34 |  0.04 -0.01 |
+|      Rooks | -0.15 -0.04 | -0.15 -0.04 |  0.00  0.00 |
+|     Queens |  0.00  0.00 |  0.00  0.00 |  0.00  0.00 |
+|   Mobility |  0.34  0.45 |  0.02  0.06 |  0.32  0.39 |
+|King safety |  0.42 -0.06 |  0.30 -0.08 |  0.12  0.02 |
+|    Threats |  0.08  0.10 |  0.44  0.40 | -0.35 -0.31 |
+|     Passed |  0.00  0.00 |  0.00  0.00 |  0.00  0.00 |
+|      Space |  0.27  0.00 |  0.20  0.00 |  0.07  0.00 |
+|   Winnable |  ----  ---- |  ----  ---- |  0.00  0.04 |
++------------+-------------+-------------+-------------+
+|      Total |  ----  ---- |  ----  ---- |  0.48  0.31 |
++------------+-------------+-------------+-------------+
+
+Classical evaluation   +0.44 (white side)
+Final evaluation       +0.41 (white side)
+
