@@ -3,7 +3,7 @@ from __future__ import annotations
 import chess
 import chess.svg
 from PySide6.QtCore import QByteArray, QPointF, QRectF, Qt, Signal
-from PySide6.QtGui import QColor, QCursor, QMouseEvent, QPainter, QPaintEvent
+from PySide6.QtGui import QColor, QCursor, QMouseEvent, QPainter, QPaintEvent, QFont
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import QMenu, QSizePolicy, QWidget
 
@@ -37,7 +37,6 @@ class BoardWidget(QWidget):
         self.setMinimumSize(320, 320)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
 
-    # --- API publiczne ---------------------------------------------------
     def set_board(self, board: chess.Board) -> None:
         self._board = board
         self._cancel_drag()
@@ -55,7 +54,7 @@ class BoardWidget(QWidget):
         self._interactive = value
         self._cancel_drag()
 
-    # --- geometria -------------------------------------------------------
+    # geometria
     def _geometry(self) -> tuple[float, float, float]:
         side = min(self.width(), self.height())
         return (self.width() - side) / 2, (self.height() - side) / 2, side / 8
@@ -75,7 +74,7 @@ class BoardWidget(QWidget):
         col, row = (7 - file, rank) if self._flipped else (file, 7 - rank)
         return QRectF(ox + col * cell, oy + row * cell, cell, cell)
 
-    # --- rysowanie -------------------------------------------------------
+    # rysowanie
     def _renderer(self, piece: chess.Piece) -> QSvgRenderer:
         key = piece.symbol()
         if key not in self._renderers:
@@ -113,6 +112,8 @@ class BoardWidget(QWidget):
             else:
                 p.drawEllipse(rect.center(), rect.width() * 0.46, rect.width() * 0.46)
 
+        self._draw_coordinates(p)
+
         for sq, piece in board.piece_map().items():
             if sq == self._drag_from:
                 continue
@@ -128,7 +129,40 @@ class BoardWidget(QWidget):
                 self._renderer(piece).render(p, rect)
         p.end()
 
-    # --- mysz ------------------------------------------------------------
+    def _draw_coordinates(self, p: QPainter) -> None:
+        _, _, cell = self._geometry()
+        font = QFont()
+        font.setBold(True)
+        font.setPixelSize(max(9, int(cell * 0.18)))
+        p.setFont(font)
+        pad = cell * 0.05
+
+        bottom_rank = 7 if self._flipped else 0
+        left_file = 7 if self._flipped else 0
+
+        for file in range(8):  # litery
+            sq = chess.square(file, bottom_rank)
+            light = (file + bottom_rank) % 2 == 1
+            p.setPen(DARK if light else LIGHT)  # kolor kontrastowy do pola
+            rect = self.square_rect(sq).adjusted(pad, pad, -pad, -pad)
+            p.drawText(
+                rect,
+                Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignBottom,
+                chess.FILE_NAMES[file],
+            )
+
+        for rank in range(8):  # cyfry
+            sq = chess.square(left_file, rank)
+            light = (left_file + rank) % 2 == 1
+            p.setPen(DARK if light else LIGHT)
+            rect = self.square_rect(sq).adjusted(pad, pad, -pad, -pad)
+            p.drawText(
+                rect,
+                Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop,
+                str(rank + 1),
+            )
+
+    # mysz
     def mousePressEvent(self, event: QMouseEvent) -> None:
         if not self._interactive or event.button() != Qt.MouseButton.LeftButton:
             return
